@@ -128,6 +128,10 @@ $fake = static::getContainer()->get(FakeTelegram::class);
 self::assertSame('Hello!', $fake->lastCall('sendMessage')->parameter('text'));
 ```
 
+## Версии
+
+[Семантическое версионирование](https://semver.org/lang/ru/). До 1.0 минорный релиз может переименовать параметры настройки или команды, с шагами перехода в [CHANGELOG](CHANGELOG.md); патч-релиз никогда ничего не ломает.
+
 ## Лицензия
 
 MIT

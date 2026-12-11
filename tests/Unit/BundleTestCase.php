@@ -14,11 +14,28 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 abstract class BundleTestCase extends TestCase
 {
     private ?TestKernel $kernel = null;
+    private mixed $errorHandler = null;
+    private mixed $exceptionHandler = null;
+
+    protected function setUp(): void
+    {
+        $this->errorHandler = self::currentErrorHandler();
+        $this->exceptionHandler = self::currentExceptionHandler();
+    }
 
     protected function tearDown(): void
     {
         // the cache stays until the run ends: a compiled container loads its lazy parts from it
         $this->kernel?->shutdown();
+
+        // FrameworkBundle registers its error handler on boot; older Symfony versions leave it in place
+        for ($i = 0; $i < 10 && self::currentErrorHandler() !== $this->errorHandler; ++$i) {
+            restore_error_handler();
+        }
+
+        for ($i = 0; $i < 10 && self::currentExceptionHandler() !== $this->exceptionHandler; ++$i) {
+            restore_exception_handler();
+        }
         $this->kernel = null;
     }
 
@@ -66,5 +83,21 @@ abstract class BundleTestCase extends TestCase
     protected function listener(): Listener
     {
         return $this->service(Listener::class);
+    }
+
+    private static function currentErrorHandler(): mixed
+    {
+        $handler = set_error_handler(static fn(): bool => false);
+        restore_error_handler();
+
+        return $handler;
+    }
+
+    private static function currentExceptionHandler(): mixed
+    {
+        $handler = set_exception_handler(null);
+        restore_exception_handler();
+
+        return $handler;
     }
 }

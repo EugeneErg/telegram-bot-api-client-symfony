@@ -1,0 +1,78 @@
+{
+    "name": "eugeneerg/telegram-bot-api-client-symfony",
+    "description": "Symfony bundle for eugeneerg/telegram-bot-api-client: services, a webhook controller, long polling and updates as Symfony events",
+    "license": "MIT",
+    "type": "symfony-bundle",
+    "keywords": [
+        "telegram",
+        "bot",
+        "telegram-bot-api",
+        "symfony",
+        "bundle",
+        "webhook"
+    ],
+    "homepage": "https://github.com/EugeneErg/telegram-bot-api-client-symfony",
+    "authors": [
+        {
+            "name": "EugeneErg",
+            "homepage": "https://github.com/EugeneErg"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/EugeneErg/telegram-bot-api-client-symfony/issues",
+        "source": "https://github.com/EugeneErg/telegram-bot-api-client-symfony",
+        "docs": "https://eugeneerg.github.io/telegram-bot-api-client-docs/"
+    },
+    "require": {
+        "php": "^8.2",
+        "eugeneerg/telegram-bot-api-client": "^1.0",
+        "symfony/config": "^6.4 || ^7.0 || ^8.0",
+        "symfony/console": "^6.4 || ^7.0 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+        "symfony/event-dispatcher": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-foundation": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "nyholm/psr7": "^1.8",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.5",
+        "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0",
+        "symfony/routing": "^6.4 || ^7.0 || ^8.0",
+        "symfony/yaml": "^6.4 || ^7.0 || ^8.0"
+    },
+    "suggest": {
+        "symfony/routing": "to import the webhook route"
+    },
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "EugeneErg\\TelegramBotApiClient\\Symfony\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "EugeneErg\\TelegramBotApiClient\\Symfony\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "scripts": {
+        "check": [
+            "@cs",
+            "@stan",
+            "@test"
+        ],
+        "cs": "php-cs-fixer check --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --memory-limit=1G",
+        "test": "phpunit"
+    }
+}

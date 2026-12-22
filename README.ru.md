@@ -2,7 +2,7 @@
 
 Интеграция [eugeneerg/telegram-bot-api-client](https://github.com/EugeneErg/TelegramBotApiClient), полностью типизированного клиента Telegram Bot API, с [Symfony](https://symfony.com): бот как сервис, обновления как события Symfony, маршрут для вебхука и консольные команды.
 
-[English version](README.md) · [Документация](https://eugeneerg.github.io/telegram-bot-api-client-docs/)
+[English version](README.md) · [Документация](https://eugeneerg.github.io/docs/telegram/)
 
 ## Установка
 
